@@ -1,0 +1,67 @@
+[hidden]{display:none!important}
+#openLog{font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto;border-color:#976e28;color:#ffdf97}
+#openLog:focus-visible,#openLog:hover{outline:2px solid #f0c25c}
+#notebook{margin:auto;width:min(690px,96vw);max-height:92dvh;border:1px solid #a48650;background:#efe7d4;color:#152737;padding:20px 24px;overscroll-behavior:contain;font:14px/1.5 'JetBrains Mono',monospace;box-shadow:0 22px 90px #000b}
+#notebook::backdrop{background:#030812c9}
+#notebook header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:2px solid #1b2a34}
+#notebook h2{font:bold 29px/1.2 Georgia,serif}
+#progressText{font-size:12px;font-weight:bold}
+#notebook button{cursor:pointer;font:inherit;min-height:42px;border:1px solid #c5baa6;background:none;color:#172a3f;padding:5px 10px;border-radius:3px}
+#notebook #closeLog{background:#152737;color:#fff6db}
+#rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0}
+#notebook #rooms button{text-align:left;font-size:12px}
+#rooms button[aria-current]::before{content:'◆ ';color:#b65c22}
+#notebook #rooms button[aria-pressed=true]{background:#f5cc71;border-color:#ad7214;font-weight:bold}
+#notebook button:disabled{opacity:.55;cursor:default}
+#lead{font:18px/1.35 Georgia,serif;margin:12px 0}
+#routeView{width:100%;height:auto;display:block}
+#legend{font-size:11px;margin:5px 0 12px;line-height:1.45}
+#docs details{border-top:1px solid #b7ae99}
+#docs summary{cursor:pointer;padding:10px 0;font-weight:bold}
+#docs .obtained summary{color:#0f6554}
+#docs p{font:17px/1.5 Georgia,serif;padding:0 0 12px}
+#resumeGame,#backToWork{margin-bottom:10px;border:1px solid #ccaa51;color:#ffdc80;background:#121a29;letter-spacing:.07em}
+#titleScreen>*{flex-shrink:0}
+#titleScreen{justify-content:safe center}
+#titleScreen df-course-banner{position:static!important;display:block!important;width:100%!important;max-width:760px!important;margin:20px auto 0!important}
+body.playing df-course-banner,body:has(#titleScreen:not(.hidden)) #touchCtrl{display:none!important}
+#shell:fullscreen{background:#050811}
+#stage{width:min(100vw,960px,150dvh)}
+.tc-btn{touch-action:none;-webkit-touch-callout:none}
+@media(max-width:720px){
+ #notebook{padding:15px}#notebook h2{font-size:23px}#notebook #rooms button{font-size:11px;padding:3px 5px}#rooms{grid-template-columns:repeat(2,1fr)}
+ #progressText,#legend{font-size:10px}#lead,#docs p{font-size:16px}#docs summary{font-size:12px}
+ #endScreen .btn{margin:4px;font-size:10px;padding:10px 9px}#endScreen .credit{display:none}
+}
+@media(orientation:portrait) and (max-width:720px){
+ #stage{width:100vw}.tc-pad .tc-btn,.tc-actions .tc-btn{width:min(18vw,74px)}
+ .tc-pad,.tc-actions{gap:7px}.touch-ctrl{gap:6px;padding:10px;align-items:center;min-height:0}
+ .tc-actions .tc-btn{height:clamp(40px,calc((100dvh - 66.67vw - 48px)/4),65px)}
+ .tc-actions .tc-e{width:auto}
+ #openLog{min-height:24px;font-size:9px}.hud-left{max-width:48%}.hud-right{max-width:45%;margin-right:29px}
+ #titleScreen .credit{font-size:9px}.dialog:not(.illustrated){max-height:83dvh;overflow:auto}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #titleScreen,#firedScreen{justify-content:flex-start;padding:10px 24px;overflow:auto}#titleScreen h1{font-size:24px}#titleScreen .tag{margin:3px 0 6px}
+ #titleScreen .keys{margin:5px 0}#titleScreen p{font-size:11px;line-height:1.42}#titleScreen .difficulty{margin:4px 0}
+ #titleScreen .btn,#firedScreen .btn{font-size:10px;padding:9px 18px;flex-shrink:0}
+ #titleScreen .credit,#titleScreen .keys,#endScreen .credit{display:none}
+ .tc-pad,.tc-actions{gap:5px}.tc-btn{width:min(10vw,44px)}.tc-actions .tc-e{width:60px}
+ #endScreen .btn{margin:2px;padding:8px;font-size:10px;letter-spacing:.04em}
+}
+#mobileLead{display:none}
+@media (orientation:portrait) and (max-width:720px) and (max-aspect-ratio:3/5){
+  #stage.follow{aspect-ratio:1}
+  .playing #mobileLead{display:block;min-height:58px;padding:10px 14px 8px;background:#0c1421;border-bottom:1px solid #2e3640;color:#efe4cb;font:clamp(11px,3.04vw,13px)/1.48 'JetBrains Mono',monospace}
+  .tc-actions .tc-btn{height:clamp(37px,calc((100dvh - 100vw - 120px)/4),65px)}
+  #touchCtrl{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media (max-height:620px) and (orientation:portrait){
+  .playing #mobileLead{display:none}
+  .tc-actions .tc-btn{height:clamp(31px,calc((100dvh - 100vw - 44px)/4),55px)}
+}
+
+#titleScreen .outlets{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+#titleScreen .publisher{display:inline-flex;background:#f5efdf;padding:4px 9px;border-radius:3px}
+#titleScreen .outlets a:last-child{color:#d7d3c8!important;letter-spacing:.14em!important}
+@media(max-width:360px){#titleScreen .outlets{gap:9px;margin-top:10px} #titleScreen .outlets a:last-child{font-size:9px!important;letter-spacing:.06em!important}}

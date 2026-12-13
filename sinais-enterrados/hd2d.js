@@ -35,13 +35,13 @@ const api={ready,status,actor,prop,tick(dt){now+=dt;for(const e of ROOMS[game.ro
 },entity(e,ex,ey){
  if(['desk','shelf','tree','car'].includes(e.type)&&available('rooms'))return true;
  if(e.type==='door'){
-  const locked=e.locked==='guard'?game.guardStunned<=0:!!(e.locked&&!game.abilities[e.locked]);
+  const locked=FieldLog.gate(e);
   const feet=ey+32,cx=Math.max(28,Math.min(W-28,ex+16));
   ctx.save();ctx.fillStyle='#11171c';ctx.fillRect(cx-24,feet-116,48,116);
   ctx.strokeStyle=locked?'#806942':'#ac8b45';ctx.lineWidth=2;ctx.strokeRect(cx-24,feet-116,48,116);
   ctx.fillStyle='#5d5340';ctx.fillRect(cx-20,feet-112,3,108);
   ctx.fillStyle='#d4a017';ctx.beginPath();ctx.arc(cx+(e.dir==='left'?-14:14),feet-52,2.5,0,Math.PI*2);ctx.fill();
-  if(Math.abs(game.player.x+game.player.w/2-cx)<70)hint(locked?'TRANCADA':'[E] '+(e.dir==='left'?'←':'→'),cx,feet-128);
+  if(FieldLog.nearDoor(e))hint(locked?'TRANCADA':'[E] '+(e.dir==='left'?'←':'→'),cx,feet-128);
   ctx.restore();return true;
  }
  if(e.type==='clue'){
@@ -56,7 +56,7 @@ const api={ready,status,actor,prop,tick(dt){now+=dt;for(const e of ROOMS[game.ro
  if(e.type==='npc'||e.type==='guard'){
   if(!available('npcs'))return false;
   const row=e.spriteRow??(e.type==='guard'?2:e.name==='FONTE'?1:0);
-  const talking=game.state==='dialog'&&(game.dialog?.currentWho||game.dialog?.who)?.includes(e.name);
+  const talking=game.state==='dialog'&&game.dialog?.currentWho===e.displayName;
   const index=row*4+(talking?[0,1,2,1][Math.floor(now/360)%4]:0);
   const dir=game.player.x<ex?-1:1,stunned=e.type==='guard'&&game.guardStunned>0;
   shadow(ex+16,ey+33,24);actor('npcs',index,ex+16,ey+32,ACTOR_METRICS.adult,dir,stunned?.8:1);
